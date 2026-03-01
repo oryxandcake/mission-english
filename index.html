@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission English — ภารกิจภาษาอังกฤษทหาร</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Toast container -->
+        <div id="toast-container"></div>
+
+        <!-- Rank-up modal -->
+        <div id="rankup-modal" class="modal hidden">
+            <div class="modal-content rankup">
+                <div class="rankup-stars">★ ★ ★</div>
+                <h2>PROMOTION!</h2>
+                <p class="rankup-subtitle">เลื่อนยศ!</p>
+                <div class="rankup-rank" id="rankup-rank-name"></div>
+                <div class="rankup-rank-th" id="rankup-rank-name-th"></div>
+                <div class="rankup-insignia" id="rankup-insignia"></div>
+                <button class="btn btn-gold" onclick="App.closeModal()">ROGER THAT</button>
+            </div>
+        </div>
+
+        <!-- Achievement modal -->
+        <div id="achievement-modal" class="modal hidden">
+            <div class="modal-content achievement">
+                <div class="achievement-icon" id="achievement-icon"></div>
+                <h3>ACHIEVEMENT UNLOCKED</h3>
+                <p class="achievement-subtitle">ปลดล็อคความสำเร็จ!</p>
+                <div class="achievement-name" id="achievement-name"></div>
+                <div class="achievement-desc" id="achievement-desc"></div>
+                <button class="btn btn-gold" onclick="App.closeModal()">COPY THAT</button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header id="app-header">
+            <div class="header-left">
+                <button class="btn-icon back-btn hidden" id="back-btn" onclick="App.goBack()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title" id="header-title">MISSION ENGLISH</h1>
+            </div>
+            <div class="header-right">
+                <div class="xp-badge" id="header-xp">
+                    <span class="xp-icon">⬡</span>
+                    <span id="header-xp-value">0</span> XP
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content area -->
+        <main id="main-content">
+            <!-- Screen: Dashboard -->
+            <section id="screen-dashboard" class="screen active">
+                <div class="rank-card" id="rank-card">
+                    <div class="rank-insignia" id="rank-insignia"></div>
+                    <div class="rank-info">
+                        <div class="rank-label">CURRENT RANK</div>
+                        <div class="rank-name" id="rank-name">Recruit</div>
+                        <div class="rank-name-th" id="rank-name-th">พลทหาร (นักเรียน)</div>
+                    </div>
+                    <div class="rank-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="rank-progress-fill"></div>
+                        </div>
+                        <div class="progress-label" id="rank-progress-label">0 / 100 XP to next rank</div>
+                    </div>
+                </div>
+
+                <div class="stats-row" id="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-words">0</div>
+                        <div class="stat-label">Words Learned<br>คำที่เรียน</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-quizzes">0</div>
+                        <div class="stat-label">Quizzes Passed<br>แบบทดสอบผ่าน</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak<br>วันติดต่อกัน</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">MISSIONS <span class="section-title-th">ภารกิจ</span></h2>
+                <div class="module-grid" id="module-grid"></div>
+
+                <h2 class="section-title">ACHIEVEMENTS <span class="section-title-th">ความสำเร็จ</span></h2>
+                <div class="achievements-row" id="achievements-row"></div>
+            </section>
+
+            <!-- Screen: Module Detail -->
+            <section id="screen-module" class="screen">
+                <div class="module-header" id="module-header">
+                    <h2 id="module-title"></h2>
+                    <p id="module-title-th" class="subtitle-th"></p>
+                    <div class="module-progress-info">
+                        <span id="module-words-count"></span>
+                        <div class="progress-bar small">
+                            <div class="progress-fill" id="module-progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mode-grid">
+                    <button class="mode-card" onclick="App.startMode('flashcard')">
+                        <div class="mode-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+                        </div>
+                        <div class="mode-name">Flashcards</div>
+                        <div class="mode-name-th">บัตรคำ</div>
+                    </button>
+                    <button class="mode-card" onclick="App.startMode('quiz')">
+                        <div class="mode-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                        </div>
+                        <div class="mode-name">Quiz</div>
+                        <div class="mode-name-th">แบบทดสอบ</div>
+                    </button>
+                    <button class="mode-card" onclick="App.startMode('matching')">
+                        <div class="mode-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h8M8 12h8M8 18h8"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+                        </div>
+                        <div class="mode-name">Matching</div>
+                        <div class="mode-name-th">จับคู่</div>
+                    </button>
+                    <button class="mode-card" onclick="App.startMode('fillblank')">
+                        <div class="mode-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h13"/><rect x="17" y="10" width="4" height="4" rx="1"/></svg>
+                        </div>
+                        <div class="mode-name">Fill in Blank</div>
+                        <div class="mode-name-th">เติมคำ</div>
+                    </button>
+                    <button class="mode-card" onclick="App.startMode('listen')">
+                        <div class="mode-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a7 7 0 0 0-7 7v5a7 7 0 0 0 14 0V8a7 7 0 0 0-7-7z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                        </div>
+                        <div class="mode-name">Listen</div>
+                        <div class="mode-name-th">ฟัง</div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Screen: Exercise -->
+            <section id="screen-exercise" class="screen">
+                <div class="exercise-header">
+                    <div class="exercise-progress">
+                        <span id="exercise-count">1 / 10</span>
+                        <div class="progress-bar small">
+                            <div class="progress-fill" id="exercise-progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="exercise-score" id="exercise-score">Score: 0</div>
+                </div>
+                <div id="exercise-content" class="exercise-content"></div>
+            </section>
+
+            <!-- Screen: Exercise Complete -->
+            <section id="screen-complete" class="screen">
+                <div class="complete-card">
+                    <div class="complete-icon">✓</div>
+                    <h2>MISSION COMPLETE</h2>
+                    <p class="subtitle-th">ภารกิจสำเร็จ!</p>
+                    <div class="complete-stats">
+                        <div class="complete-stat">
+                            <div class="complete-stat-value" id="complete-score">0</div>
+                            <div class="complete-stat-label">Score<br>คะแนน</div>
+                        </div>
+                        <div class="complete-stat">
+                            <div class="complete-stat-value" id="complete-correct">0</div>
+                            <div class="complete-stat-label">Correct<br>ถูกต้อง</div>
+                        </div>
+                        <div class="complete-stat">
+                            <div class="complete-stat-value" id="complete-xp">+0</div>
+                            <div class="complete-stat-label">XP Earned<br>ได้รับ</div>
+                        </div>
+                    </div>
+                    <div class="complete-actions">
+                        <button class="btn btn-gold" onclick="App.retryExercise()">TRY AGAIN<br><small>ลองอีกครั้ง</small></button>
+                        <button class="btn btn-outline" onclick="App.showModule(App.currentModuleId)">BACK TO MODULE<br><small>กลับไปที่ภารกิจ</small></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Trainers -->
+            <section id="screen-trainers" class="screen">
+                <h2 class="section-title">SPECIAL TRAINERS <span class="section-title-th">การฝึกพิเศษ</span></h2>
+                <div class="trainer-grid">
+                    <button class="trainer-card" onclick="App.startTrainer('nato')">
+                        <div class="trainer-icon">🔤</div>
+                        <h3>NATO Phonetic Alphabet</h3>
+                        <p class="subtitle-th">ฝึกอักษรสัทศาสตร์นาโต้</p>
+                        <p class="trainer-desc">Spell words using Alpha, Bravo, Charlie...</p>
+                    </button>
+                    <button class="trainer-card" onclick="App.startTrainer('radio')">
+                        <div class="trainer-icon">📻</div>
+                        <h3>Radio Protocol</h3>
+                        <p class="subtitle-th">ฝึกระเบียบวิทยุ</p>
+                        <p class="trainer-desc">Practice proper military radio procedure</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Screen: NATO Trainer -->
+            <section id="screen-nato" class="screen">
+                <div class="trainer-exercise">
+                    <h2>NATO PHONETIC ALPHABET</h2>
+                    <p class="subtitle-th">สะกดคำโดยใช้อักษรสัทศาสตร์นาโต้</p>
+                    <div class="nato-word" id="nato-word"></div>
+                    <div class="nato-hint" id="nato-hint"></div>
+                    <div class="nato-input-area" id="nato-input-area"></div>
+                    <div class="nato-buttons" id="nato-buttons"></div>
+                    <div class="nato-result" id="nato-result"></div>
+                </div>
+            </section>
+
+            <!-- Screen: Radio Trainer -->
+            <section id="screen-radio" class="screen">
+                <div class="trainer-exercise">
+                    <h2>RADIO PROTOCOL</h2>
+                    <p class="subtitle-th">ฝึกการสื่อสารทางวิทยุ</p>
+                    <div class="radio-scenario" id="radio-scenario"></div>
+                    <div class="radio-conversation" id="radio-conversation"></div>
+                    <div class="radio-input-area" id="radio-input-area"></div>
+                </div>
+            </section>
+
+            <!-- Screen: Profile -->
+            <section id="screen-profile" class="screen">
+                <div class="profile-header">
+                    <div class="profile-insignia" id="profile-insignia"></div>
+                    <h2 id="profile-rank"></h2>
+                    <p id="profile-rank-th" class="subtitle-th"></p>
+                    <div class="profile-xp">Total XP: <span id="profile-total-xp">0</span></div>
+                </div>
+                <h3 class="section-title">ALL ACHIEVEMENTS <span class="section-title-th">ความสำเร็จทั้งหมด</span></h3>
+                <div class="achievements-full" id="achievements-full"></div>
+                <div class="profile-actions">
+                    <button class="btn btn-outline btn-danger" onclick="App.confirmReset()">RESET PROGRESS<br><small>รีเซ็ตความก้าวหน้า</small></button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-btn active" data-screen="dashboard" onclick="App.navigate('dashboard')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-screen="modules" onclick="App.navigate('dashboard'); setTimeout(()=>document.getElementById('module-grid').scrollIntoView({behavior:'smooth'}),100)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                <span>Missions</span>
+            </button>
+            <button class="nav-btn" data-screen="trainers" onclick="App.navigate('trainers')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Trainers</span>
+            </button>
+            <button class="nav-btn" data-screen="profile" onclick="App.navigate('profile')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
